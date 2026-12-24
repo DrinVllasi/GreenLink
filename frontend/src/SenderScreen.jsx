@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { getQuote, createParcel } from "./api";
 import QrLabel from "./QrLabel";
-import RouteMap from "./RouteMap";
 
 const CONTENT_TYPES = [
   "documents", "spare parts", "handmade goods",
@@ -93,7 +92,6 @@ export default function SenderScreen({ user, routes, onBooked }) {
       <div className="card">
         <div className="success-icon">✓</div>
         <h2>Parcel booked</h2>
-        <RouteMap origin={booked.origin} destination={booked.destination} dropped />
         <div className="code-row">
           <div className="code-box"><span>Parcel code</span><strong>{booked.code}</strong></div>
           <div className="code-box"><span>Receiver pickup code</span><strong>{booked.pickup_code}</strong></div>
@@ -112,7 +110,6 @@ export default function SenderScreen({ user, routes, onBooked }) {
     );
   }
 
-  const route = routes.find((r) => String(r.id) === routeId);
   const best = quote && quote.best_departure;
   const canUse = !!quote && quote.redeemable_credits > 0;
 
@@ -120,7 +117,6 @@ export default function SenderScreen({ user, routes, onBooked }) {
     <div className="card">
       <h2>Send a parcel</h2>
       <p className="sub">Sending as {user.business_name || user.name}</p>
-      <RouteMap origin={route?.origin} destination={route?.destination} />
 
       <div className="two-col">
         <div className="form-grid">
