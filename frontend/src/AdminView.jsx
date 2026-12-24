@@ -1,12 +1,17 @@
 import { useEffect, useState } from "react";
-import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Bar, BarChart, CartesianGrid, Cell, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { getAllParcels, getForecastMetrics, getForecastTable, getNotifications } from "./api";
 
 const STATUSES = [
   "booked", "dropped_off", "matched", "loaded", "in_transit", "arrived", "collected",
 ];
 const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-const HOUR_COLORS = ["#2563eb", "#f59e0b", "#dc2626", "#7c3aed"];
+const FILL_BANDS = [
+  { max: 39, label: "Low", color: "#0d9488", background: "#d1fae5", text: "#065f46" },
+  { max: 59, label: "Moderate", color: "#2563eb", background: "#dbeafe", text: "#1e40af" },
+  { max: 79, label: "High", color: "#f59e0b", background: "#fef3c7", text: "#92400e" },
+  { max: 100, label: "Very high", color: "#dc2626", background: "#fee2e2", text: "#991b1b" },
+];
 
 function formatTime(iso) {
   return new Date(iso).toLocaleString("en-GB", {
@@ -27,6 +32,7 @@ export default function AdminView() {
   const [metrics, setMetrics] = useState(null);
   const [table, setTable] = useState([]);
   const [routeId, setRouteId] = useState(null);
+  const [hourId, setHourId] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -46,6 +52,7 @@ export default function AdminView() {
         setMetrics(mt.ready ? mt.metrics : null);
         setTable(tb);
         setRouteId((current) => current ?? (tb.length > 0 ? tb[0].route_id : null));
+        setHourId((current) => current ?? (tb.length > 0 ? tb[0].hour_utc : null));
       })
       .catch(() => {
         setMetrics(null);
@@ -68,15 +75,24 @@ export default function AdminView() {
   });
   const rows = table.filter((r) => r.route_id === routeId);
   const hours = [...new Set(rows.map((r) => r.hour_utc))].sort((a, b) => a - b);
+  const selectedHour = hours.includes(hourId) ? hourId : hours[0];
   const cell = (weekday, hour) => rows.find((r) => r.weekday === weekday && r.hour_utc === hour);
   const chartData = WEEKDAYS.map((wd) => {
-    const point = { weekday: wd };
-    hours.forEach((h) => {
-      const c = cell(wd, h);
-      point[localHour(h)] = c ? c.expected_fill_pct : null;
-    });
-    return point;
+    const c = cell(wd, selectedHour);
+    return { weekday: wd, fill: c ? c.expected_fill_pct : null };
   });
+  const numericChartData = chartData.filter((d) => d.fill !== null);
+  const averageFill = numericChartData.length
+    ? Math.round(numericChartData.reduce((sum, d) => sum + d.fill, 0) / numericChartData.length)
+    : null;
+  const peak = numericChartData.reduce(
+    (best, d) => (!best || d.fill > best.fill ? d : best),
+    null
+  );
+  const lowest = numericChartData.reduce(
+    (best, d) => (!best || d.fill < best.fill ? d : best),
+    null
+  );
 
   const tdStyle = {
     padding: "8px",
@@ -84,11 +100,13 @@ export default function AdminView() {
     border: "1px solid rgba(18,50,41,0.12)",
   };
 
+  function fillBand(fillPct) {
+    return FILL_BANDS.find((band) => fillPct <= band.max) || FILL_BANDS[FILL_BANDS.length - 1];
+  }
+
   function forecastCellStyle(fillPct) {
-    if (fillPct >= 80) return { background: "#fee2e2", color: "#991b1b" };
-    if (fillPct >= 60) return { background: "#fef3c7", color: "#92400e" };
-    if (fillPct >= 40) return { background: "#dbeafe", color: "#1e40af" };
-    return { background: "#d1fae5", color: "#065f46" };
+    const band = fillBand(fillPct);
+    return { background: band.background, color: band.text };
   }
 
   return (
@@ -150,31 +168,59 @@ export default function AdminView() {
 
           {routes.length > 0 && (
             <>
-              <label>Route
-                <select value={routeId ?? ""} onChange={(e) => setRouteId(Number(e.target.value))}>
-                  {routes.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}
-                </select>
-              </label>
+              <div className="forecast-controls">
+                <label>Route
+                  <select value={routeId ?? ""} onChange={(e) => {
+                    setRouteId(Number(e.target.value));
+                    setHourId(null);
+                  }}>
+                    {routes.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}
+                  </select>
+                </label>
+                <label>Departure hour
+                  <select value={selectedHour ?? ""} onChange={(e) => setHourId(Number(e.target.value))}>
+                    {hours.map((h) => <option key={h} value={h}>{localHour(h)}</option>)}
+                  </select>
+                </label>
+              </div>
 
-              <h3>Expected bus fill by weekday and departure time</h3>
-              <div style={{ width: "100%", height: 260 }}>
+              <h3>Expected fill at {localHour(selectedHour)} by weekday</h3>
+              <div className="forecast-summary">
+                <div><span>Peak</span><strong>{peak ? `${peak.weekday} · ${peak.fill}%` : "-"}</strong></div>
+                <div><span>Lowest</span><strong>{lowest ? `${lowest.weekday} · ${lowest.fill}%` : "-"}</strong></div>
+                <div><span>Average</span><strong>{averageFill !== null ? `${averageFill}%` : "-"}</strong></div>
+              </div>
+              <div className="fill-band-key">
+                {FILL_BANDS.map((band) => (
+                  <span key={band.label}>
+                    <i style={{ background: band.color }} />
+                    {band.label}
+                  </span>
+                ))}
+              </div>
+              <div className="forecast-chart">
                 <ResponsiveContainer>
                   <BarChart data={chartData}>
                     <CartesianGrid strokeDasharray="3 3" opacity={0.3} />
                     <XAxis dataKey="weekday" />
                     <YAxis unit="%" domain={[0, 100]} />
                     <Tooltip formatter={(v) => `${v}%`} />
-                    <Legend />
-                    {hours.map((h, i) => (
-                      <Bar key={h} dataKey={localHour(h)} fill={HOUR_COLORS[i % HOUR_COLORS.length]} />
-                    ))}
+                    <Bar dataKey="fill" name="Expected fill" radius={[4, 4, 0, 0]}>
+                      {chartData.map((d) => (
+                        <Cell
+                          key={d.weekday}
+                          fill={d.fill === null ? "#e5e7eb" : fillBand(d.fill).color}
+                        />
+                      ))}
+                      <LabelList dataKey="fill" position="top" formatter={(v) => `${v}%`} />
+                    </Bar>
                   </BarChart>
                 </ResponsiveContainer>
               </div>
 
               <h3>Forecast table: expected fill % / expected delay</h3>
-              <div style={{ overflowX: "auto" }}>
-                <table style={{ borderCollapse: "collapse", width: "100%" }}>
+              <div className="forecast-table-wrap">
+                <table className="forecast-table" style={{ borderCollapse: "collapse", width: "100%" }}>
                   <thead>
                     <tr>
                       <th style={tdStyle}>Day</th>
@@ -184,11 +230,11 @@ export default function AdminView() {
                   <tbody>
                     {WEEKDAYS.map((wd) => (
                       <tr key={wd}>
-                        <td style={tdStyle}><strong>{wd}</strong></td>
+                        <td style={tdStyle} data-label="Day"><strong>{wd}</strong></td>
                         {hours.map((h) => {
                           const c = cell(wd, h);
                           return (
-                            <td key={h} style={{
+                            <td key={h} data-label={localHour(h)} style={{
                               ...tdStyle,
                               ...(c ? forecastCellStyle(c.expected_fill_pct) : {}),
                             }}>
