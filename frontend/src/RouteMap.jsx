@@ -16,7 +16,6 @@ export default function RouteMap({ origin, destination, dropped }) {
   const to = CITIES[destination];
   if (!from || !to) return null;
   const path = road(from, to);
-  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   return (
     <svg className="route-map" viewBox="0 0 600 255" role="img"
@@ -35,14 +34,6 @@ export default function RouteMap({ origin, destination, dropped }) {
           </g>
         );
       })}
-
-      <g key={"bus" + path} transform={still ? `translate(${(from.x + to.x) / 2} ${(from.y + to.y) / 2 - 12})` : undefined}>
-        <rect className="bus-body" x="-19" y="-24" width="38" height="20" rx="5" />
-        <path className="bus-window" d="M -14 -19 h 8 v 7 h -8 z M -4 -19 h 8 v 7 h -8 z M 6 -19 h 8 v 7 h -8 z" />
-        <circle className="bus-wheel" cx="-10" cy="-3" r="4" />
-        <circle className="bus-wheel" cx="10" cy="-3" r="4" />
-        {!still && <animateMotion dur="5s" repeatCount="indefinite" path={path} />}
-      </g>
 
       {dropped && (
         <g transform={`translate(${from.x + 16} ${from.y - 8})`}>
