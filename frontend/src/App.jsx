@@ -11,7 +11,7 @@ import SenderStory from "./SenderStory";
 const WELCOME = {
   sender: {
     title: (u) => `Welcome back, ${u.business_name || u.name}`,
-    text: "Book a parcel, follow it on the bus and watch your CO2 savings grow.",
+    text: "Book a parcel, follow its shared route and watch your CO2 savings grow.",
   },
   driver: {
     title: (u) => `Driver view: ${u.name}`,
@@ -69,7 +69,7 @@ export default function App() {
         <div className="header-inner">
           <div className="brand">
             <span className="brand-name"><span className="brand-mark" />GreenLink</span>
-            <span className="brand-sub">Small parcels on buses already running</span>
+            <span className="brand-sub">Small parcels, shared routes.</span>
           </div>
           <div className="role-switch">
             <label>
