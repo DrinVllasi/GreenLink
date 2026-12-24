@@ -67,12 +67,17 @@ export default function App() {
       <header className="app-header">
         <div className="header-inner">
           <div className="brand">
-            <span className="brand-name"><span className="brand-mark" />GreenLink</span>
-            <span className="brand-sub">Small parcels on buses already running</span>
+            <span className="brand-name">
+              <span className="brand-mark" aria-hidden="true">
+                <span />
+              </span>
+              GreenLink
+            </span>
+            <span className="brand-sub">Small parcels, shared routes.</span>
           </div>
           <div className="role-switch">
             <label>
-              Demo user
+              <span>View as</span>
               <select value={currentUser ? currentUser.id : ""} onChange={changeUser}>
                 {users.map((u) => (
                   <option key={u.id} value={u.id}>
@@ -95,8 +100,15 @@ export default function App() {
         {error && <p className="error">Could not load data: {error}</p>}
         {currentUser && WELCOME[currentUser.role] && (
           <div className="welcome">
-            <h1>{WELCOME[currentUser.role].title(currentUser)}</h1>
-            <p>{WELCOME[currentUser.role].text}</p>
+            <div className="welcome-copy">
+              <span className="welcome-kicker">{currentUser.role} workspace</span>
+              <h1>{WELCOME[currentUser.role].title(currentUser)}</h1>
+              <p>{WELCOME[currentUser.role].text}</p>
+            </div>
+            <div className="welcome-note" aria-label="GreenLink service status">
+              <span className="status-dot" aria-hidden="true" />
+              <span><strong>Live demo</strong> · buses already running</span>
+            </div>
           </div>
         )}
 
