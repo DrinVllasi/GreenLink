@@ -51,6 +51,68 @@ export default function App() {
     return () => clearTimeout(timer);
   }, []);
 
+  useEffect(() => {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reducedMotion) return undefined;
+
+    const revealSelector =
+      ".card, .hero-main, .hero-side, .stat, .quote-box, " +
+      ".parcel-card, .result-card, .tile, .feed-item";
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-revealed");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -10% 0px", threshold: 0.08 }
+    );
+
+    function prepareReveals() {
+      document.querySelectorAll(revealSelector).forEach((element) => {
+        if (element.dataset.revealReady) return;
+        element.dataset.revealReady = "true";
+        element.classList.add("reveal-ready");
+        observer.observe(element);
+      });
+    }
+
+    prepareReveals();
+    const mutationObserver = new MutationObserver(prepareReveals);
+    mutationObserver.observe(document.body, { childList: true, subtree: true });
+
+    return () => {
+      observer.disconnect();
+      mutationObserver.disconnect();
+    };
+  }, []);
+
+  useEffect(() => {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reducedMotion) return undefined;
+
+    let frame = null;
+    function updateParallax() {
+      const offset = Math.max(-18, Math.min(0, window.scrollY * -0.025));
+      document.documentElement.style.setProperty("--parallax-y", `${offset}px`);
+      frame = null;
+    }
+
+    function onScroll() {
+      if (frame === null) frame = window.requestAnimationFrame(updateParallax);
+    }
+
+    updateParallax();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame !== null) window.cancelAnimationFrame(frame);
+      document.documentElement.style.removeProperty("--parallax-y");
+    };
+  }, []);
+
   const currentUser =
     users.find((u) => u.id === currentUserId) ||
     users.find((u) => u.role === "sender") ||
@@ -107,7 +169,7 @@ export default function App() {
             </div>
             <div className="welcome-note" aria-label="GreenLink service status">
               <span className="status-dot" aria-hidden="true" />
-              <span><strong>Live demo</strong> · buses already running</span>
+              <span><strong>Live demo</strong> · shared routes, lighter impact</span>
             </div>
           </div>
         )}
