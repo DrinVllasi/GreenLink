@@ -68,15 +68,23 @@ export default function SenderDashboard({ userId, version }) {
 
   return (
     <div className="card">
-      <h2>{summary.sender}: impact dashboard</h2>
+      <div className="dashboard-head">
+        <div>
+          <span className="section-kicker">Impact overview</span>
+          <h2>{summary.sender}</h2>
+        </div>
+        <p className="dashboard-context">All-time impact from completed shipments</p>
+      </div>
       <div className="hero">
         <div className="hero-main">
+          <span className="hero-kicker">CO2 avoided</span>
           <div className="hero-value">{summary.co2_avoided_kg} kg</div>
-          <div className="hero-label">CO2 avoided with GreenLink</div>
+          <div className="hero-label">Compared with a dedicated van trip</div>
         </div>
         <div className="hero-side">
+          <span className="hero-kicker">Green credits</span>
           <div className="hero-value">{summary.credits_balance}</div>
-          <div className="hero-label">green credits ({summary.credits_value_eur.toFixed(2)} EUR)</div>
+          <div className="hero-label">{summary.credits_value_eur.toFixed(2)} EUR available for future shipments</div>
         </div>
       </div>
       <div className="stats">

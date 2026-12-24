@@ -9,18 +9,22 @@ import AdminView from "./AdminView";
 
 const WELCOME = {
   sender: {
+    kicker: "Sender workspace",
     title: (u) => `Welcome back, ${u.business_name || u.name}`,
     text: "Book a parcel, follow its shared route and watch your CO2 savings grow.",
   },
   driver: {
+    kicker: "Driver workspace",
     title: (u) => `Driver view: ${u.name}`,
     text: "Scan each parcel when you load it and when it arrives. One scan always means the next step.",
   },
   agent: {
+    kicker: "Station workspace",
     title: (u) => `Station desk: ${u.name}`,
     text: "Scan arriving parcels, then hand them over with the receiver's pickup code.",
   },
   admin: {
+    kicker: "Operations workspace",
     title: () => "Operations overview",
     text: "Live parcel counts and the simulated SMS log.",
   },
@@ -62,8 +66,15 @@ export default function App() {
     localStorage.setItem("greenlink_user_id", String(id));
   }
 
+  function scrollToBooking() {
+    document.getElementById("send-parcel")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  }
+
   return (
-    <>
+    <div className={`app-shell role-${currentUser?.role || "default"}`}>
       <header className="app-header">
         <div className="header-inner">
           <div className="brand">
@@ -95,8 +106,21 @@ export default function App() {
         {error && <p className="error">Could not load data: {error}</p>}
         {currentUser && WELCOME[currentUser.role] && (
           <div className="welcome">
-            <h1>{WELCOME[currentUser.role].title(currentUser)}</h1>
-            <p>{WELCOME[currentUser.role].text}</p>
+            <div className="welcome-copy">
+              <span className="welcome-kicker">{WELCOME[currentUser.role].kicker}</span>
+              <h1>{WELCOME[currentUser.role].title(currentUser)}</h1>
+              <p>{WELCOME[currentUser.role].text}</p>
+            </div>
+            <div className="welcome-side">
+              {currentUser.role === "sender" ? (
+                <button type="button" onClick={scrollToBooking}>Book a parcel</button>
+              ) : (
+                <span className="workspace-status">
+                  <i aria-hidden="true" />
+                  {currentUser.role === "admin" ? "Live operations" : "Ready to scan"}
+                </span>
+              )}
+            </div>
           </div>
         )}
 
@@ -117,6 +141,6 @@ export default function App() {
         {currentUser && currentUser.role === "agent" && <PickupScreen />}
         {currentUser && currentUser.role === "admin" && <AdminView />}
       </div>
-    </>
+    </div>
   );
 }

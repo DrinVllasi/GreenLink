@@ -114,40 +114,77 @@ export default function SenderScreen({ user, routes, onBooked }) {
   const canUse = !!quote && quote.redeemable_credits > 0;
 
   return (
-    <div className="card">
-      <h2>Send a parcel</h2>
-      <p className="sub">Sending as {user.business_name || user.name}</p>
+    <div className="card" id="send-parcel">
+      <div className="booking-head">
+        <div>
+          <span className="section-kicker">New shipment</span>
+          <h2>Send a parcel</h2>
+        </div>
+        <p className="sub">Sending as {user.business_name || user.name}</p>
+      </div>
 
       <div className="two-col">
         <div className="form-grid">
-          <label>Route
-            <select value={routeId} onChange={(e) => setRouteId(e.target.value)}>
-              {routes.map((r) => (
-                <option key={r.id} value={r.id}>{r.origin} → {r.destination}</option>
-              ))}
-            </select>
-          </label>
-          <label>Weight (kg)
-            <input type="number" min="0.1" max="10" step="0.1"
-              value={weight} onChange={(e) => setWeight(e.target.value)} />
-          </label>
-          <label>Content type
-            <select value={contentType} onChange={(e) => setContentType(e.target.value)}>
-              {CONTENT_TYPES.map((c) => <option key={c} value={c}>{c}</option>)}
-            </select>
-          </label>
-          <label>Receiver name
-            <input value={receiverName} onChange={(e) => setReceiverName(e.target.value)} />
-          </label>
-          <label>Receiver phone
-            <input value={receiverPhone} onChange={(e) => setReceiverPhone(e.target.value)}
-              placeholder="+383..." />
-          </label>
+          <section className="booking-step">
+            <span className="step-number">01</span>
+            <div className="step-content">
+              <h3>Route & weight</h3>
+              <div className="step-fields">
+                <label>Route
+                  <select value={routeId} onChange={(e) => setRouteId(e.target.value)}>
+                    {routes.map((r) => (
+                      <option key={r.id} value={r.id}>{r.origin} → {r.destination}</option>
+                    ))}
+                  </select>
+                </label>
+                <label>Weight (kg)
+                  <input type="number" min="0.1" max="10" step="0.1"
+                    value={weight} onChange={(e) => setWeight(e.target.value)} />
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <section className="booking-step">
+            <span className="step-number">02</span>
+            <div className="step-content">
+              <h3>Parcel details</h3>
+              <div className="step-fields">
+                <label>Content type
+                  <select value={contentType} onChange={(e) => setContentType(e.target.value)}>
+                    {CONTENT_TYPES.map((c) => <option key={c} value={c}>{c}</option>)}
+                  </select>
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <section className="booking-step">
+            <span className="step-number">03</span>
+            <div className="step-content">
+              <h3>Receiver</h3>
+              <div className="step-fields step-fields-two">
+                <label>Receiver name
+                  <input value={receiverName} onChange={(e) => setReceiverName(e.target.value)} />
+                </label>
+                <label>Receiver phone
+                  <input value={receiverPhone} onChange={(e) => setReceiverPhone(e.target.value)}
+                    placeholder="+383..." />
+                </label>
+              </div>
+            </div>
+          </section>
         </div>
 
         <div className="preview">
           <div className="quote-box">
-            <h3>Live preview</h3>
+            <span className="quote-kicker">Live ticket</span>
+            <h3>Shipment preview</h3>
+            <div className="quote-route">
+              <span>{routes.find((r) => String(r.id) === routeId)?.origin || "Origin"}</span>
+              <b>→</b>
+              <span>{routes.find((r) => String(r.id) === routeId)?.destination || "Destination"}</span>
+            </div>
             {quoteError && <p className="error">{quoteError}</p>}
             {!quote && !quoteError && <p className="sub">Enter a weight to see the price.</p>}
             {quote && (

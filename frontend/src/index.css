@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Caslon+Display&family=Manrope:wght@600;700;800&display=swap");
 
 :root {
   color-scheme: light;
@@ -147,6 +147,22 @@ button:disabled {
   border: 1px solid rgba(217, 239, 112, 0.15);
   border-radius: 50%;
   transform: rotate(-7deg);
+}
+
+.role-driver .app-header {
+  background:
+    radial-gradient(circle at 86% -130%, rgba(246, 185, 75, 0.16), transparent 24rem),
+    #18231f;
+}
+
+.role-agent .app-header {
+  background:
+    radial-gradient(circle at 86% -130%, rgba(85, 168, 129, 0.18), transparent 24rem),
+    #123229;
+}
+
+.role-admin .app-header {
+  background: #0d1713;
 }
 
 .header-inner {
@@ -324,6 +340,60 @@ h3 {
   border-bottom: 1px solid var(--line);
 }
 
+.welcome-copy {
+  max-width: 920px;
+}
+
+.welcome-kicker,
+.section-kicker,
+.quote-kicker {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--green);
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.welcome-side {
+  flex: 0 0 auto;
+  margin-bottom: 7px;
+}
+
+.welcome-side button {
+  min-height: 50px;
+  padding: 0.8rem 1.25rem;
+  border-radius: 0;
+  color: #f4f1e8;
+  background: var(--forest-deep);
+}
+
+.welcome-side button:hover {
+  background: var(--forest);
+}
+
+.workspace-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 13px;
+  color: var(--ink-soft);
+  background: rgba(255, 254, 250, 0.72);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.workspace-status i {
+  width: 8px;
+  height: 8px;
+  background: var(--green-bright);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(85, 168, 129, 0.15);
+}
+
 .welcome h1 {
   max-width: 970px;
   margin: 0 0 12px;
@@ -331,6 +401,27 @@ h3 {
   font-weight: 800;
   line-height: 0.96;
   letter-spacing: -0.075em;
+}
+
+.role-sender .welcome h1 {
+  font-family: "Libre Caslon Display", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.055em;
+}
+
+.role-driver .welcome h1,
+.role-agent .welcome h1,
+.role-admin .welcome h1 {
+  max-width: 760px;
+  font-size: clamp(2.4rem, 5vw, 4.8rem);
+}
+
+.role-driver .welcome-kicker {
+  color: #9a6500;
+}
+
+.role-admin .welcome-kicker {
+  color: var(--ink-soft);
 }
 
 .welcome p {
@@ -357,10 +448,38 @@ h3 {
   position: relative;
   margin: 22px 0;
   padding: clamp(22px, 4vw, 34px);
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.role-driver .card,
+.role-agent .card,
+.role-admin .card {
+  margin: 18px 0;
+  padding: clamp(22px, 3vw, 30px);
   background: rgba(255, 254, 250, 0.94);
-  border: 1px solid rgba(18, 50, 41, 0.1);
-  border-radius: 24px;
-  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+.role-driver .card {
+  border-left: 4px solid var(--amber);
+}
+
+.role-agent .card {
+  border-left: 4px solid var(--green);
+}
+
+.role-admin .card {
+  border-radius: 4px;
+}
+
+.role-admin .page {
+  max-width: 1440px;
 }
 
 .card::before {
@@ -379,14 +498,58 @@ h3 {
 }
 
 .quote-box {
-  padding: 22px;
-  background: var(--green-soft);
-  border: 1px solid rgba(18, 50, 41, 0.11);
-  border-radius: 18px;
+  position: relative;
+  overflow: hidden;
+  padding: 26px;
+  color: #f4f1e8;
+  background: var(--forest-deep);
+  border: 0;
+  border-radius: 0;
+  box-shadow: 0 24px 60px rgba(18, 50, 41, 0.18);
+}
+
+.quote-box::before,
+.quote-box::after {
+  content: "";
+  position: absolute;
+  left: -12px;
+  width: 24px;
+  height: 24px;
+  background: var(--cream);
+  border-radius: 50%;
+}
+
+.quote-box::before {
+  top: 35%;
+}
+
+.quote-box::after {
+  bottom: 24%;
+}
+
+.quote-kicker {
+  color: var(--lime);
+}
+
+.quote-route {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px dashed rgba(244, 241, 232, 0.28);
+  font-size: 0.94rem;
+  font-weight: 800;
+}
+
+.quote-route b {
+  color: var(--amber);
 }
 
 .quote-box h3 {
   margin-top: 0;
+  color: #f4f1e8;
 }
 
 .quote-box p {
@@ -394,7 +557,7 @@ h3 {
 }
 
 .price-big {
-  color: var(--forest);
+  color: var(--amber);
   font-family: "Manrope", sans-serif;
   font-size: clamp(2rem, 5vw, 3.1rem);
   font-weight: 800;
@@ -405,9 +568,18 @@ h3 {
 .credit-opt {
   margin: 0.85rem 0;
   padding: 0.8rem 0.85rem;
-  background: rgba(255, 254, 250, 0.68);
-  border: 1px solid rgba(18, 50, 41, 0.12);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(244, 241, 232, 0.13);
   border-radius: 12px;
+}
+
+.quote-box .sub,
+.quote-box p {
+  color: rgba(244, 241, 232, 0.72);
+}
+
+.quote-box strong {
+  color: #f4f1e8;
 }
 
 .credit-opt label {
@@ -438,6 +610,61 @@ h3 {
   max-width: 520px;
 }
 
+.booking-head,
+.dashboard-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.booking-head h2,
+.dashboard-head h2 {
+  margin: 0;
+}
+
+.booking-head .sub,
+.dashboard-context {
+  max-width: 380px;
+  margin: 0 0 3px;
+  text-align: right;
+}
+
+.booking-step {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 14px;
+  padding: 21px 0;
+  border-top: 1px solid var(--line);
+}
+
+.booking-step:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.step-number {
+  color: var(--green);
+  font-family: "Manrope", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.step-content h3 {
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+}
+
+.step-fields {
+  display: grid;
+  gap: 14px;
+}
+
+.step-fields-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .form-grid label,
 .admin-head + label,
 .card > label {
@@ -458,7 +685,7 @@ select {
   color: var(--ink);
   background: #fff;
   border: 1px solid #ccd7cf;
-  border-radius: 11px;
+  border-radius: 6px;
   transition: border 160ms ease, box-shadow 160ms ease;
 }
 
@@ -486,7 +713,7 @@ input::placeholder {
 /* dashboard */
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.8fr) minmax(240px, 1fr);
+  grid-template-columns: minmax(0, 2.15fr) minmax(240px, 1fr);
   gap: 14px;
   margin: 18px 0 14px;
 }
@@ -497,7 +724,7 @@ input::placeholder {
   overflow: hidden;
   min-height: 160px;
   padding: 26px;
-  border-radius: 18px;
+  border-radius: 0;
 }
 
 .hero-main {
@@ -505,6 +732,18 @@ input::placeholder {
   background:
     radial-gradient(circle at 82% 26%, rgba(217, 239, 112, 0.24), transparent 9rem),
     var(--forest);
+}
+
+.hero-kicker {
+  position: relative;
+  z-index: 1;
+  display: block;
+  margin-bottom: 12px;
+  color: rgba(244, 241, 232, 0.68);
+  font-size: 0.69rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
 }
 
 .hero-main::after {
@@ -546,6 +785,10 @@ input::placeholder {
   border: 1px solid rgba(18, 50, 41, 0.11);
 }
 
+.hero-side .hero-kicker {
+  color: var(--green);
+}
+
 .hero-side .hero-value {
   color: var(--forest);
   font-family: "Manrope", sans-serif;
@@ -562,15 +805,20 @@ input::placeholder {
 .stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  gap: 0;
   margin: 14px 0 26px;
 }
 
 .stat {
-  padding: 16px;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 15px;
+  padding: 18px;
+  background: transparent;
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-radius: 0;
+}
+
+.stat:last-child {
+  border-right: 0;
 }
 
 .stat-value {
@@ -592,15 +840,22 @@ input::placeholder {
 .chart-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
+  gap: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 
 .chart-grid > div {
   min-width: 0;
-  padding: 18px;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 16px;
+  padding: 24px;
+  background: transparent;
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-radius: 0;
+}
+
+.chart-grid > div:last-child {
+  border-right: 0;
 }
 
 /* success and parcel ledger */
@@ -1021,6 +1276,17 @@ tr.clickable:hover {
     grid-template-columns: 1fr;
   }
 
+  .booking-head,
+  .dashboard-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .booking-head .sub,
+  .dashboard-context {
+    text-align: left;
+  }
+
   .chart-grid {
     grid-template-columns: 1fr;
   }
@@ -1049,6 +1315,8 @@ tr.clickable:hover {
   }
 
   .welcome {
+    align-items: stretch;
+    flex-direction: column;
     margin-bottom: 24px;
     padding-bottom: 20px;
   }
@@ -1057,10 +1325,18 @@ tr.clickable:hover {
     font-size: 2.45rem;
   }
 
+  .welcome-side {
+    width: 100%;
+  }
+
+  .welcome-side button {
+    width: 100%;
+  }
+
   .card {
     margin: 16px 0;
     padding: 21px;
-    border-radius: 20px;
+    border-radius: 0;
   }
 
   .card::before {
@@ -1079,6 +1355,19 @@ tr.clickable:hover {
 
   .stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stat {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .stat:nth-child(2) {
+    border-right: 0;
+  }
+
+  .stat:last-child {
+    border-bottom: 0;
   }
 
   .stat:last-child {
@@ -1116,6 +1405,19 @@ tr.clickable:hover {
 
   .tracker li {
     min-width: 70px;
+  }
+
+  .step-fields-two {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-grid > div {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .chart-grid > div:last-child {
+    border-bottom: 0;
   }
 }
 
