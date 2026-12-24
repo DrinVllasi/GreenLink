@@ -86,6 +86,16 @@ export default function ScanScreen({ user }) {
           <span className="section-kicker">{user.role === "agent" ? "Station scan" : "Driver scan"}</span>
           <h2>Scan a parcel</h2>
         </div>
+
+        {user.role === "agent" && (
+          <div className="scan-instruction">
+            <span>Station sequence</span>
+            <p>
+              Enter the parcel code once, then press <strong>Scan parcel</strong> four times.
+              Each press moves it to the next status: <strong>matched → loaded → in transit → arrived</strong>.
+            </p>
+          </div>
+        )}
         <p className="sub">Each scan advances the parcel to its next step.</p>
       </div>
 
@@ -126,6 +136,17 @@ export default function ScanScreen({ user }) {
           <div className="success-icon">✓</div>
           <h3>{result.message || "Scanned"}</h3>
           <span className={`pill big-pill status-${parcel.status}`}>{parcel.status.replace("_", " ")}</span>
+          {user.role === "agent" && parcel.status !== "arrived" && (
+            <p className="scan-next-step">
+              Next scan: <strong>{parcel.status === "matched"
+                ? "loaded"
+                : parcel.status === "loaded"
+                  ? "in transit"
+                  : parcel.status === "in_transit"
+                    ? "arrived"
+                    : "continue"}</strong>
+            </p>
+          )}
           <p className="result-code">{parcel.code}</p>
           <p>{parcel.origin} → {parcel.destination} · {parcel.weight_kg} kg · To: {parcel.receiver_name}</p>
           {parcel.departure && (

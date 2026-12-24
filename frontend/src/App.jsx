@@ -30,12 +30,27 @@ const WELCOME = {
   },
 };
 
+const ROLE_HINTS = {
+  sender: "Book and track parcels",
+  driver: "Scan parcel movements",
+  agent: "Scan and hand over",
+  admin: "View live operations",
+};
+
+const DEMO_STEPS = [
+  { number: "01", role: "Sender", title: "Book a parcel", text: "Create a test parcel and copy its parcel code." },
+  { number: "02", role: "Station agent", title: "Scan it four times", text: "Each scan advances it: matched, loaded, in transit, arrived." },
+  { number: "03", role: "Station agent", title: "Hand it over", text: "Enter the receiver pickup code shown on the sender's booking result." },
+  { number: "04", role: "Sender / admin", title: "See the result", text: "Return to sender for credits, or admin for live parcel counts." },
+];
+
 export default function App() {
   const [routes, setRoutes] = useState([]);
   const [error, setError] = useState(null);
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [slow, setSlow] = useState(false);
+  const [guideOpen, setGuideOpen] = useState(false);
   const [historyVersion, setHistoryVersion] = useState(0);
   const [currentUserId, setCurrentUserId] = useState(
     () => Number(localStorage.getItem("greenlink_user_id")) || null);
@@ -83,7 +98,7 @@ export default function App() {
           </div>
           <div className="role-switch">
             <label>
-              Demo user
+              <span>Demo role</span>
               <select value={currentUser ? currentUser.id : ""} onChange={changeUser}>
                 {users.map((u) => (
                   <option key={u.id} value={u.id}>
@@ -104,6 +119,46 @@ export default function App() {
           </p>
         )}
         {error && <p className="error">Could not load data: {error}</p>}
+        <div className="demo-mode">
+          <div>
+            <span className="demo-mode-label">Portfolio demo</span>
+            <p>GreenLink uses simulated users, SMS, payments and forecast data. Switch roles to test the complete parcel journey.</p>
+          </div>
+          <button
+            type="button"
+            className="btn-secondary"
+            aria-expanded={guideOpen}
+            aria-controls="demo-guide"
+            onClick={() => setGuideOpen((open) => !open)}
+          >
+            {guideOpen ? "Hide demo guide" : "How to test this demo"}
+          </button>
+        </div>
+
+        {guideOpen && (
+          <div className="demo-guide" id="demo-guide">
+            <div className="demo-guide-head">
+              <div>
+                <span className="section-kicker">Complete demo journey</span>
+                <h2>Test a parcel from booking to pickup</h2>
+              </div>
+              <p>Keep the parcel code and receiver pickup code from the booking result.</p>
+            </div>
+            <div className="demo-steps">
+              {DEMO_STEPS.map((step) => (
+                <div className="demo-step" key={step.number}>
+                  <span className="demo-step-number">{step.number}</span>
+                  <div>
+                    <span className="demo-step-role">{step.role}</span>
+                    <h3>{step.title}</h3>
+                    <p>{step.text}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
         {currentUser && WELCOME[currentUser.role] && (
           <div className="welcome">
             <div className="welcome-copy">
@@ -116,6 +171,13 @@ export default function App() {
                 <button type="button" onClick={scrollToBooking}>Book a parcel</button>
               </div>
             )}
+          </div>
+        )}
+
+        {currentUser && (
+          <div className="role-context" aria-label="Current role explanation">
+            <span>{currentUser.role}</span>
+            <p>{ROLE_HINTS[currentUser.role]}</p>
           </div>
         )}
 

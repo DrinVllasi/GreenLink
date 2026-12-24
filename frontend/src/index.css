@@ -329,6 +329,142 @@ h3 {
   font-weight: 700;
 }
 
+.demo-mode {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  background: rgba(255, 254, 250, 0.74);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--amber);
+}
+
+.demo-mode-label {
+  display: block;
+  margin-bottom: 2px;
+  color: #9a6500;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.demo-mode p {
+  max-width: 760px;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+}
+
+.demo-mode button {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 0.55rem 0.85rem;
+  border-radius: 0;
+  font-size: 0.78rem;
+}
+
+.demo-guide {
+  margin: 0 0 34px;
+  padding: 26px;
+  background: var(--forest-deep);
+  color: #f4f1e8;
+}
+
+.demo-guide-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.demo-guide-head h2 {
+  margin: 0;
+  color: #f4f1e8;
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+}
+
+.demo-guide-head p {
+  max-width: 380px;
+  margin: 0;
+  color: rgba(244, 241, 232, 0.68);
+  font-size: 0.82rem;
+}
+
+.demo-guide .section-kicker {
+  color: var(--lime);
+}
+
+.demo-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid rgba(244, 241, 232, 0.18);
+}
+
+.demo-step {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 12px;
+  padding: 20px 16px 0;
+  border-right: 1px solid rgba(244, 241, 232, 0.18);
+}
+
+.demo-step:last-child {
+  border-right: 0;
+}
+
+.demo-step-number {
+  color: var(--amber);
+  font-family: "Manrope", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.demo-step-role {
+  color: var(--lime);
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.demo-step h3 {
+  margin: 5px 0 7px;
+  color: #f4f1e8;
+  font-size: 1rem;
+}
+
+.demo-step p {
+  margin: 0;
+  color: rgba(244, 241, 232, 0.66);
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+
+.role-context {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: -24px 0 26px;
+  color: var(--ink-soft);
+  font-size: 0.76rem;
+}
+
+.role-context span {
+  color: var(--green);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.role-context p {
+  margin: 0;
+}
+
 .welcome {
   position: relative;
   display: flex;
@@ -1214,6 +1350,38 @@ tr.clickable:hover {
   text-align: right;
 }
 
+.scan-instruction {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 18px;
+  margin: 0 0 22px;
+  padding: 14px 16px;
+  background: #fff5d9;
+  border-left: 3px solid var(--amber);
+}
+
+.scan-instruction span {
+  color: #9a6500;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.scan-instruction p {
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.82rem;
+}
+
+.scan-next-step {
+  margin: 12px 0 0 !important;
+  padding: 9px 12px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--line);
+  font-size: 0.82rem;
+}
+
 .scan-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.55fr);
@@ -1731,6 +1899,28 @@ tr.clickable:hover {
     grid-template-columns: 1fr;
   }
 
+  .demo-mode,
+  .demo-guide-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .demo-mode button {
+    width: 100%;
+  }
+
+  .demo-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .demo-step:nth-child(2) {
+    border-right: 0;
+  }
+
+  .demo-step:nth-child(n + 3) {
+    border-top: 1px solid rgba(244, 241, 232, 0.18);
+  }
+
   .ledger-head .sub {
     max-width: none;
   }
@@ -1743,6 +1933,11 @@ tr.clickable:hover {
   .scan-head {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .scan-instruction {
+    grid-template-columns: 1fr;
+    gap: 6px;
   }
 
   .scan-head .sub {
@@ -1795,6 +1990,43 @@ tr.clickable:hover {
 
   .welcome-side button {
     width: 100%;
+  }
+
+  .demo-mode {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .demo-guide {
+    padding: 22px;
+  }
+
+  .demo-guide-head p {
+    max-width: none;
+  }
+
+  .demo-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .demo-step {
+    border-right: 0;
+    border-bottom: 1px solid rgba(244, 241, 232, 0.18);
+  }
+
+  .demo-step:last-child {
+    border-bottom: 0;
+  }
+
+  .demo-step:nth-child(n + 3) {
+    border-top: 0;
+  }
+
+  .role-context {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 3px;
+    margin-top: -16px;
   }
 
   .card {

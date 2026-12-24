@@ -34,8 +34,12 @@ export default function PickupScreen() {
 
   return (
     <div className="card">
+      <span className="section-kicker">Station handover</span>
       <h2>Hand over to receiver</h2>
-      <p className="sub">The parcel must have status "arrived". The receiver tells you their pickup code.</p>
+      <p className="sub">
+        Only use this after the fourth scan has changed the parcel to <strong>arrived</strong>.
+        The receiver tells you the 4-digit pickup code from their booking result.
+      </p>
 
       <div className="form-grid">
         <label>Parcel code
