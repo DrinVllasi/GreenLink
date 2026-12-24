@@ -6,7 +6,7 @@ const STATUSES = [
   "booked", "dropped_off", "matched", "loaded", "in_transit", "arrived", "collected",
 ];
 const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-const HOUR_COLORS = ["#86c99b", "#4fae71", "#2f8f57", "#1b6b3d"];
+const HOUR_COLORS = ["#2563eb", "#f59e0b", "#dc2626", "#7c3aed"];
 
 function formatTime(iso) {
   return new Date(iso).toLocaleString("en-GB", {
@@ -78,7 +78,18 @@ export default function AdminView() {
     return point;
   });
 
-  const tdStyle = { padding: "6px 8px", textAlign: "center", border: "1px solid rgba(128,128,128,0.25)" };
+  const tdStyle = {
+    padding: "8px",
+    textAlign: "center",
+    border: "1px solid rgba(18,50,41,0.12)",
+  };
+
+  function forecastCellStyle(fillPct) {
+    if (fillPct >= 80) return { background: "#fee2e2", color: "#991b1b" };
+    if (fillPct >= 60) return { background: "#fef3c7", color: "#92400e" };
+    if (fillPct >= 40) return { background: "#dbeafe", color: "#1e40af" };
+    return { background: "#d1fae5", color: "#065f46" };
+  }
 
   return (
     <>
@@ -179,7 +190,7 @@ export default function AdminView() {
                           return (
                             <td key={h} style={{
                               ...tdStyle,
-                              background: c ? `rgba(46,160,90,${(c.expected_fill_pct / 100) * 0.55})` : "none",
+                              ...(c ? forecastCellStyle(c.expected_fill_pct) : {}),
                             }}>
                               {c ? <>{c.expected_fill_pct}% <span className="sub">/ {Math.round(c.expected_delay_min)} min</span></> : "-"}
                             </td>

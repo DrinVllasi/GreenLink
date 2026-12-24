@@ -45,6 +45,10 @@ function Details({ details }) {
   );
 }
 
+function statusLabel(status) {
+  return status.replace("_", " ");
+}
+
 export default function ParcelHistory({ userId, version }) {
   const [parcels, setParcels] = useState([]);
   const [error, setError] = useState(null);
@@ -86,34 +90,46 @@ export default function ParcelHistory({ userId, version }) {
   const shown = parcels.slice(0, 15);
 
   return (
-    <div className="card">
-      <h2>My parcels ({parcels.length})</h2>
+    <div className="card parcel-ledger">
+      <div className="ledger-head">
+        <div>
+          <span className="section-kicker">Shipment ledger</span>
+          <h2>My parcels ({parcels.length})</h2>
+        </div>
+        <p className="sub">Select a parcel to see its route and event history.</p>
+      </div>
       {error && <p className="error">{error}</p>}
       {parcels.length === 0 && !error && <p className="sub">No parcels yet.</p>}
 
       {parcels.length > 0 && (
         <>
-          <div className="table-wrap only-desktop">
+          <div className="table-wrap ledger-table only-desktop">
             <table>
               <thead>
                 <tr>
-                  <th>Code</th><th>Route</th><th>Weight</th>
+                  <th>Parcel</th><th>Route</th><th>Weight</th>
                   <th>Receiver</th><th>Status</th><th>Booked</th>
                 </tr>
               </thead>
               <tbody>
                 {shown.map((p) => (
                   <Fragment key={p.code}>
-                    <tr className="clickable" onClick={() => toggle(p.code)}>
-                      <td>{p.code}</td>
+                    <tr
+                      className={`clickable ledger-row ${openCode === p.code ? "is-open" : ""}`}
+                      onClick={() => toggle(p.code)}
+                      aria-expanded={openCode === p.code}
+                    >
+                      <td><strong className="ledger-code">{p.code}</strong></td>
                       <td>{p.origin} → {p.destination}</td>
                       <td>{p.weight_kg} kg</td>
                       <td>{p.receiver_name}</td>
-                      <td><span className={`pill status-${p.status}`}>{p.status.replace("_", " ")}</span></td>
+                      <td><span className={`ledger-status status-${p.status}`}>{statusLabel(p.status)}</span></td>
                       <td>{formatTime(p.created_at)}</td>
                     </tr>
                     {openCode === p.code && (
-                      <tr><td colSpan="6">{renderDetails(p.code)}</td></tr>
+                      <tr className="ledger-detail-row">
+                        <td colSpan="6">{renderDetails(p.code)}</td>
+                      </tr>
                     )}
                   </Fragment>
                 ))}
@@ -121,12 +137,17 @@ export default function ParcelHistory({ userId, version }) {
             </table>
           </div>
 
-          <div className="only-mobile">
+          <div className="ledger-mobile only-mobile">
             {shown.map((p) => (
-              <div className="parcel-card" key={p.code} onClick={() => toggle(p.code)}>
+              <div
+                className={`parcel-card ledger-mobile-row ${openCode === p.code ? "is-open" : ""}`}
+                key={p.code}
+                onClick={() => toggle(p.code)}
+                aria-expanded={openCode === p.code}
+              >
                 <div className="pc-top">
-                  <strong>{p.code}</strong>
-                  <span className={`pill status-${p.status}`}>{p.status.replace("_", " ")}</span>
+                  <strong className="ledger-code">{p.code}</strong>
+                  <span className={`ledger-status status-${p.status}`}>{statusLabel(p.status)}</span>
                 </div>
                 <p className="sub">{p.origin} → {p.destination} · {p.weight_kg} kg</p>
                 <p className="sub">To {p.receiver_name} · {formatTime(p.created_at)}</p>
