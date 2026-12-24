@@ -111,16 +111,11 @@ export default function App() {
               <h1>{WELCOME[currentUser.role].title(currentUser)}</h1>
               <p>{WELCOME[currentUser.role].text}</p>
             </div>
-            <div className="welcome-side">
-              {currentUser.role === "sender" ? (
+            {currentUser.role === "sender" && (
+              <div className="welcome-side">
                 <button type="button" onClick={scrollToBooking}>Book a parcel</button>
-              ) : (
-                <span className="workspace-status">
-                  <i aria-hidden="true" />
-                  {currentUser.role === "admin" ? "Live operations" : "Ready to scan"}
-                </span>
-              )}
-            </div>
+              </div>
+            )}
           </div>
         )}
 

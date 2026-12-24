@@ -373,27 +373,6 @@ h3 {
   background: var(--forest);
 }
 
-.workspace-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  padding: 9px 13px;
-  color: var(--ink-soft);
-  background: rgba(255, 254, 250, 0.72);
-  border: 1px solid var(--line);
-  border-radius: 99px;
-  font-size: 0.76rem;
-  font-weight: 700;
-}
-
-.workspace-status i {
-  width: 8px;
-  height: 8px;
-  background: var(--green-bright);
-  border-radius: 50%;
-  box-shadow: 0 0 0 4px rgba(85, 168, 129, 0.15);
-}
-
 .welcome h1 {
   max-width: 970px;
   margin: 0 0 12px;
