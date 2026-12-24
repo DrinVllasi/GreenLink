@@ -1604,18 +1604,82 @@ tr.clickable:hover {
 }
 
 @media print {
-  body * {
-    visibility: hidden;
+  @page {
+    size: auto;
+    margin: 8mm;
   }
 
-  .print-area,
-  .print-area * {
-    visibility: visible;
+  html,
+  body {
+    width: 100%;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0;
+    padding: 0;
+    overflow: visible !important;
+    background: #fff !important;
+  }
+
+  #root,
+  .app-shell,
+  .page,
+  .card:has(.print-area) {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  .page,
+  .card:has(.print-area) {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body * {
+    display: none !important;
+  }
+
+  #root,
+  .app-shell,
+  .page,
+  .card:has(.print-area),
+  .print-area {
+    display: block !important;
   }
 
   .print-area {
-    position: absolute;
-    inset: 0;
+    display: flex !important;
+  }
+
+  .print-area * {
+    display: block !important;
+  }
+
+  .print-area {
+    position: static;
+    display: flex !important;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 8mm;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    overflow: visible;
+  }
+
+  .print-area svg {
+    flex: 0 0 auto;
+    width: 42mm;
+    height: 42mm;
+  }
+
+  .print-area .label-text {
+    min-width: 0;
+  }
+
+  .print-area p {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 }
 

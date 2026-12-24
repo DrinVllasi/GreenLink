@@ -2,7 +2,7 @@ import { QRCodeSVG } from "qrcode.react";
 
 export default function QrLabel({ parcel }) {
   return (
-    <div className="label print-area">
+    <div className="label print-area" data-print-label>
       <QRCodeSVG value={parcel.code} size={160} marginSize={2} />
       <div className="label-text">
         <p className="label-code">{parcel.code}</p>
