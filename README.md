@@ -110,7 +110,6 @@ python -m venv venv
 venv\Scripts\activate
 pip install -r requirements.txt
 cp .env.example .env        # Windows: copy .env.example .env
-python seed.py              # creates tables + demo data
 uvicorn main:app --reload
 ```
 
@@ -138,7 +137,7 @@ Open http://localhost:5173. The frontend reads the API address from `VITE_API_UR
 
 1. Backend: open the `backend` folder, type `cmd` in the address bar and press Enter. Run `venv\Scripts\activate`, then `uvicorn main:app --reload`.
 2. Frontend: open the `frontend` folder, type `cmd` in the address bar and press Enter. Run `npm run dev`.
-3. To get clean demo data, run `python seed.py` in the backend window (venv active) before starting the server.
+3. The backend automatically creates demo data on a brand-new database and tops up the schedule while it runs.
 
 ### Tests
 
@@ -146,7 +145,7 @@ With the server running, in a second terminal with the venv active: `python smok
 
 ## Seed data and reseeding
 
-`seed.py` wipes and recreates the demo data: 6 routes (3 city pairs, both directions), 3 fake bus operators, 1632 departures (from 60 days in the past to 7 days ahead of the seed date), 6 users, 40 completed past parcels and 4 live parcels. Because buses only run for 7 days after seeding, **reseed the day before or the morning of presenting**. After reseeding the live database, the server may need up to a minute to retrain the model. Check `/forecast/metrics` shows `ready: true`.
+`seed.py` wipes and recreates the demo data: 6 routes (3 city pairs, both directions), 3 fake bus operators, 1632 departures (from 60 days in the past to 7 days ahead of the seed date), 6 users, 40 completed past parcels and 4 live parcels. The backend automatically tops up missing departures for the next 7 days on startup and hourly, so you do not need to reseed. Run `python seed.py` only when you intentionally want a clean demo reset.
 
 ## API overview
 

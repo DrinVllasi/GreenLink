@@ -5,6 +5,8 @@ forecasting model has something to learn. This is demo data, not real scan histo
 import random
 from datetime import datetime, timedelta, timezone
 
+from sqlalchemy import select
+
 import models as m
 from co2 import co2_avoided, credits_for
 from database import Base, SessionLocal, engine
@@ -215,6 +217,69 @@ def seed():
         return {
             "users": len(users) + len(senders), "routes": len(routes),
             "departures": len(departures), "parcels": 40 + len(live_statuses),
+        }
+
+
+def ensure_schedule(days_ahead=DAYS_AHEAD):
+    """Create missing future departures without changing existing demo data."""
+    with SessionLocal() as db:
+        routes = db.scalars(select(m.Route).order_by(m.Route.id)).all()
+        if not routes:
+            # A brand-new database needs the demo reference data and history.
+            db.close()
+            seed()
+            return {"seeded": True}
+
+        operators = db.scalars(select(m.Operator).order_by(m.Operator.id)).all()
+        if not operators:
+            operators = [m.Operator(name=f"Demo Bus Co. {i}") for i in (1, 2, 3)]
+            db.add_all(operators)
+            db.flush()
+
+        now = datetime.now(timezone.utc)
+        first_day = now.replace(hour=0, minute=0, second=0, microsecond=0)
+        end = first_day + timedelta(days=days_ahead + 1)
+        existing = db.scalars(
+            select(m.Departure).where(
+                m.Departure.departs_at >= first_day,
+                m.Departure.departs_at < end,
+            )
+        ).all()
+        existing_slots = {
+            (
+                d.route_id,
+                d.departs_at.replace(tzinfo=timezone.utc)
+                if d.departs_at.tzinfo is None
+                else d.departs_at.astimezone(timezone.utc),
+            )
+            for d in existing
+        }
+
+        new_departures = []
+        for day in range(days_ahead + 1):
+            for route in routes:
+                for i, hour in enumerate(DEPARTURE_HOURS):
+                    departs = first_day + timedelta(days=day, hours=hour)
+                    if departs <= now or (route.id, departs) in existing_slots:
+                        continue
+                    minutes = int(route.distance_km / 45 * 60) + 10
+                    capacity = [40, 60, 80][(route.id + day + i) % 3]
+                    new_departures.append(m.Departure(
+                        route_id=route.id,
+                        operator_id=operators[(route.id + i) % len(operators)].id,
+                        departs_at=departs,
+                        arrives_at=departs + timedelta(minutes=minutes),
+                        capacity_kg=capacity,
+                        booked_kg=0,
+                        delay_min=None,
+                    ))
+
+        db.add_all(new_departures)
+        db.commit()
+        return {
+            "routes": len(routes),
+            "departures_added": len(new_departures),
+            "horizon": end - timedelta(days=1),
         }
 
 

@@ -1,3 +1,5 @@
+import asyncio
+import logging
 import os
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
@@ -16,12 +18,32 @@ from database import Base, engine, get_db
 from schemas import CollectIn, ParcelIn, QuoteIn, ScanIn
 from services import BusinessError
 
+logger = logging.getLogger(__name__)
+
+
+async def _schedule_top_up_loop():
+    while True:
+        await asyncio.sleep(3600)
+        try:
+            await asyncio.to_thread(seed_module.ensure_schedule)
+        except Exception:
+            logger.exception("Scheduled departure top-up failed")
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     Base.metadata.create_all(engine)  # creates tables if they don't exist yet
+    seed_module.ensure_schedule()  # fills a new database and keeps existing schedules topped up
     forecast.train()  # trains the forecasting model; skips quietly if data is missing
-    yield
+    top_up_task = asyncio.create_task(_schedule_top_up_loop())
+    try:
+        yield
+    finally:
+        top_up_task.cancel()
+        try:
+            await top_up_task
+        except asyncio.CancelledError:
+            pass
 
 
 app = FastAPI(title="GreenLink Demo API", lifespan=lifespan)
