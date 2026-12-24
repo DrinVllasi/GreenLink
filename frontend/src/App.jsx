@@ -130,10 +130,13 @@ export default function App() {
             <ParcelHistory userId={currentUser.id} version={historyVersion} />
           </>
         )}
-        {currentUser && (currentUser.role === "driver" || currentUser.role === "agent") && (
-          <ScanScreen user={currentUser} />
+        {currentUser && currentUser.role === "driver" && <ScanScreen user={currentUser} />}
+        {currentUser && currentUser.role === "agent" && (
+          <div className="agent-workspace">
+            <ScanScreen user={currentUser} />
+            <PickupScreen />
+          </div>
         )}
-        {currentUser && currentUser.role === "agent" && <PickupScreen />}
         {currentUser && currentUser.role === "admin" && <AdminView />}
       </div>
     </div>

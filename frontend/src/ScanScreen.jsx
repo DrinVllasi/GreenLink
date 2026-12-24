@@ -24,7 +24,7 @@ export default function ScanScreen({ user }) {
     scannerRef.current = null;
     setCameraOn(false);
     if (s) {
-      try { await s.stop(); s.clear(); } catch (e) { /* already stopped */ }
+      try { await s.stop(); s.clear(); } catch { /* already stopped */ }
     }
   }
 
@@ -70,7 +70,7 @@ export default function ScanScreen({ user }) {
         () => {} // ignore frames without a readable code
       );
       setCameraOn(true);
-    } catch (e) {
+    } catch {
       scannerRef.current = null;
       setCameraError(
         "Camera not available. It needs permission and https (or localhost). Use the manual field below.");
@@ -81,26 +81,42 @@ export default function ScanScreen({ user }) {
 
   return (
     <div className="card">
-      <h2>Scan a parcel</h2>
-      <p className="sub">Scanning as {user.name} ({user.role}). Each scan moves the parcel to its next step.</p>
+      <div className="scan-head">
+        <div>
+          <span className="section-kicker">{user.role === "agent" ? "Station scan" : "Driver scan"}</span>
+          <h2>Scan a parcel</h2>
+        </div>
+        <p className="sub">Each scan advances the parcel to its next step.</p>
+      </div>
 
-      <div id="reader"></div>
-      {cameraError && <p className="error">{cameraError}</p>}
-      {!cameraOn ? (
-        <button onClick={startCamera} disabled={busy}>Start camera</button>
-      ) : (
-        <button onClick={stopCamera}>Stop camera</button>
-      )}
+      <div className="scan-layout">
+        <div className="scan-camera">
+          <div id="reader" aria-label="Parcel camera scanner"></div>
+          <div className="scan-camera-controls">
+            {cameraError && <p className="error">{cameraError}</p>}
+            {!cameraOn ? (
+              <button onClick={startCamera} disabled={busy}>Start camera</button>
+            ) : (
+              <button className="btn-secondary" onClick={stopCamera}>Stop camera</button>
+            )}
+          </div>
+        </div>
 
-      <div className="form-grid" style={{ marginTop: "1rem" }}>
-        <label>Or type the parcel code
-          <input value={code} placeholder="GL-123456"
-            onChange={(e) => setCode(e.target.value)}
-            onKeyDown={(e) => { if (e.key === "Enter") doScan(code); }} />
-        </label>
-        <button onClick={() => doScan(code)} disabled={busy}>
-          {busy ? "Scanning..." : "Scan"}
-        </button>
+        <div className="scan-manual">
+          <span className="section-kicker">Manual entry</span>
+          <h3>Type the parcel code</h3>
+          <p className="sub">Use this when the camera is unavailable.</p>
+          <div className="form-grid">
+            <label>Parcel code
+              <input value={code} placeholder="GL-123456"
+                onChange={(e) => setCode(e.target.value)}
+                onKeyDown={(e) => { if (e.key === "Enter") doScan(code); }} />
+            </label>
+            <button onClick={() => doScan(code)} disabled={busy}>
+              {busy ? "Scanning..." : "Scan parcel"}
+            </button>
+          </div>
+        </div>
       </div>
 
       {error && <p className="error">{error}</p>}

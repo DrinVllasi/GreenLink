@@ -82,9 +82,12 @@ export default function AdminView() {
 
   return (
     <>
-      <div className="card">
+      <div className="card admin-status-card">
         <div className="admin-head">
-          <h2>Parcels per status ({parcels.length} total)</h2>
+          <div>
+            <span className="section-kicker">Parcel flow</span>
+            <h2>Parcels per status ({parcels.length} total)</h2>
+          </div>
           <button className="btn-secondary" onClick={load} disabled={loading}>
             {loading ? "Loading..." : "Refresh"}
           </button>
@@ -101,8 +104,11 @@ export default function AdminView() {
       </div>
 
       {metrics && (
-        <div className="card">
-          <h2>AI forecast: capacity-matching model</h2>
+        <div className="card admin-forecast-card">
+          <div className="admin-section-head">
+            <span className="section-kicker">Capacity model</span>
+            <h2>AI forecast: capacity-matching model</h2>
+          </div>
           <p className="sub">
             {metrics.label}. A simple statistical model that shows the phase-2 pipeline; the demand patterns
             are simulated, so these numbers do not represent real-world accuracy.
@@ -189,8 +195,11 @@ export default function AdminView() {
         </div>
       )}
 
-      <div className="card">
-        <h2>Notifications log (simulated SMS)</h2>
+      <div className="card admin-feed-card">
+        <div className="admin-section-head">
+          <span className="section-kicker">Communication log</span>
+          <h2>Notifications log (simulated SMS)</h2>
+        </div>
         {notifications.length === 0 && !loading && <p className="sub">No notifications yet.</p>}
         <ul className="feed">
           {notifications.map((n) => (

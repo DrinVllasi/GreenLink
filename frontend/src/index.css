@@ -1068,6 +1068,121 @@ tr.clickable:hover {
 }
 
 /* scanning and handover */
+.scan-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 26px;
+}
+
+.scan-head h2 {
+  margin: 0;
+}
+
+.scan-head .sub {
+  max-width: 360px;
+  margin: 0 0 2px;
+  text-align: right;
+}
+
+.scan-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.55fr);
+  gap: 22px;
+  align-items: stretch;
+}
+
+.scan-camera {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 360px;
+  padding: 18px;
+  color: #f4f1e8;
+  background:
+    radial-gradient(circle at 76% 18%, rgba(217, 239, 112, 0.12), transparent 12rem),
+    var(--forest-deep);
+  border: 1px solid rgba(18, 50, 41, 0.24);
+}
+
+.scan-camera #reader {
+  width: 100%;
+  max-width: none;
+  min-height: 250px;
+  margin: 0;
+  background:
+    linear-gradient(rgba(244, 241, 232, 0.08), rgba(244, 241, 232, 0.08)),
+    repeating-linear-gradient(90deg, transparent 0 24px, rgba(244, 241, 232, 0.035) 24px 25px);
+  border: 1px solid rgba(244, 241, 232, 0.16);
+  border-radius: 0;
+}
+
+.scan-camera #reader:empty::before {
+  content: "Camera preview";
+  display: grid;
+  place-items: center;
+  min-height: 250px;
+  color: rgba(244, 241, 232, 0.48);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.scan-camera-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.scan-camera-controls .error {
+  margin: 0;
+  color: #ffd1c9;
+}
+
+.scan-camera-controls button {
+  min-width: 138px;
+}
+
+.scan-camera-controls .btn-secondary {
+  color: #f4f1e8;
+  border-color: rgba(244, 241, 232, 0.28);
+}
+
+.scan-manual {
+  padding: 24px;
+  background: #f2f5f1;
+  border: 1px solid var(--line);
+}
+
+.scan-manual h3 {
+  margin: 0 0 8px;
+  font-size: 1.35rem;
+}
+
+.scan-manual .form-grid {
+  max-width: none;
+  margin-top: 24px;
+}
+
+.scan-manual button {
+  width: 100%;
+}
+
+.agent-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.75fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.agent-workspace > .card {
+  margin: 0;
+}
+
 #reader {
   max-width: 360px;
   margin: 1rem 0;
@@ -1133,6 +1248,69 @@ tr.clickable:hover {
 }
 
 /* admin */
+.role-admin .admin-status-card,
+.role-admin .admin-forecast-card,
+.role-admin .admin-feed-card {
+  margin: 12px 0;
+  padding: 20px;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.role-admin .admin-status-card {
+  border-left: 3px solid var(--green);
+}
+
+.role-admin .admin-forecast-card {
+  border-left: 3px solid var(--amber);
+}
+
+.role-admin .admin-feed-card {
+  border-left: 3px solid var(--ink-soft);
+}
+
+.admin-section-head {
+  margin-bottom: 18px;
+}
+
+.admin-section-head h2 {
+  margin: 0;
+}
+
+.role-admin .tile-grid {
+  gap: 0;
+  margin: 10px 0 18px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.role-admin .tile {
+  padding: 12px 14px;
+  background: transparent;
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-radius: 0;
+}
+
+.role-admin .tile:last-child {
+  border-right: 0;
+}
+
+.role-admin .tile .stat-value {
+  font-size: 1.35rem;
+}
+
+.role-admin .tile .stat-label {
+  font-size: 0.68rem;
+}
+
+.role-admin .feed-item {
+  padding: 10px 0;
+}
+
 .admin-head {
   display: flex;
   align-items: center;
@@ -1269,6 +1447,26 @@ tr.clickable:hover {
   .chart-grid {
     grid-template-columns: 1fr;
   }
+
+  .scan-layout,
+  .agent-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .scan-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .scan-head .sub {
+    text-align: left;
+  }
+}
+
+@media (max-width: 1100px) {
+  .agent-workspace {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 600px) {
@@ -1372,6 +1570,29 @@ tr.clickable:hover {
 
   #reader {
     max-width: 100%;
+  }
+
+  .scan-camera {
+    min-height: 300px;
+    padding: 12px;
+  }
+
+  .scan-camera #reader,
+  .scan-camera #reader:empty::before {
+    min-height: 210px;
+  }
+
+  .scan-camera-controls {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .scan-camera-controls button {
+    width: 100%;
+  }
+
+  .scan-manual {
+    padding: 20px;
   }
 
   td {
