@@ -6,7 +6,6 @@ import ScanScreen from "./ScanScreen";
 import PickupScreen from "./PickupScreen";
 import SenderDashboard from "./SenderDashboard";
 import AdminView from "./AdminView";
-import SenderStory from "./SenderStory";
 
 const WELCOME = {
   sender: {
@@ -103,15 +102,12 @@ export default function App() {
 
         {currentUser && currentUser.role === "sender" && (
           <>
-            <SenderStory />
             <SenderDashboard userId={currentUser.id} version={historyVersion} />
-            <div id="send-parcel">
-              <SenderScreen
-                user={currentUser}
-                routes={routes}
-                onBooked={() => setHistoryVersion((v) => v + 1)}
-              />
-            </div>
+            <SenderScreen
+              user={currentUser}
+              routes={routes}
+              onBooked={() => setHistoryVersion((v) => v + 1)}
+            />
             <ParcelHistory userId={currentUser.id} version={historyVersion} />
           </>
         )}

@@ -352,10 +352,6 @@ h3 {
   pointer-events: none;
 }
 
-#send-parcel {
-  scroll-margin-top: 92px;
-}
-
 /* surfaces */
 .card {
   position: relative;
